@@ -5,7 +5,7 @@
     "url": "https://github.com/isaacbroyles"
   },
   "metadata": {
-    "description": "AI SDLC skills for Claude Code: agent skills for an AI-driven software development lifecycle, starting with a GitHub flow skill for branches, pull requests, CI, and merges.",
+    "description": "AI SDLC skills for Claude Code: four plugins for an AI-driven software development lifecycle, covering GitHub flow from branch to merge, docs-driven planning with specs, tasks and decision records, release-please automation, and Android app CI and releases.",
     "version": "0.2.0"
   },
   "plugins": [
@@ -26,7 +26,7 @@
     {
       "name": "docs-driven-workflow",
       "source": "./plugins/docs-driven-workflow",
-      "description": "Skills for repositories where design, tasks, decisions and code live together: spec to tasks, task per PR, decision records, device spikes, docs consistency check.",
+      "description": "Skills for repositories where design, tasks, decisions and code live together: spec to tasks, task per PR, decision records, device spikes, docs consistency check, and a bootstrap skill that scaffolds the whole workflow.",
       "category": "development",
       "tags": [
         "sdlc",
