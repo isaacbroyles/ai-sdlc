@@ -29,7 +29,7 @@ plugins/<plugin-name>/
 - A **plugin** groups related skills that a consumer installs together, for example by SDLC phase. A **skill** is one focused capability.
 - Each `SKILL.md` starts with YAML frontmatter that has `name` (kebab-case, matching the directory name) and `description`. The `description` decides when the agent loads the skill, so it should state what the skill does and when to trigger it.
 - Put long reference material in separate files inside the skill directory, and have `SKILL.md` point to them. That keeps `SKILL.md` short, because it is loaded into context.
-- When you add a plugin, add its entry to `.claude-plugin/marketplace.json`. When you change a plugin's behavior, bump its `version` in `plugin.json`.
+- When you add a plugin, add its entry to `.claude-plugin/marketplace.json`. Versions are bumped by release-please from Conventional Commit messages, so use `feat:`/`fix:` prefixes and do not edit `version` fields by hand (see `docs/releasing.md`).
 
 ## Validating and testing locally
 

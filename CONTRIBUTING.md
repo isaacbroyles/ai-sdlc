@@ -25,7 +25,7 @@ Thanks for helping improve these AI SDLC skills for Claude Code.
    /plugin install <plugin-name>@ai-sdlc
    ```
 
-3. If you changed a plugin's behavior, bump its `version` in `plugins/<plugin-name>/.claude-plugin/plugin.json`.
+3. Use Conventional Commit messages (`feat:`, `fix:`, ...). Do not bump `version` fields by hand; release-please does it when the release pull request is merged (see [`docs/releasing.md`](docs/releasing.md)).
 4. If you added a plugin, list it in `.claude-plugin/marketplace.json` and in the table in [`README.md`](README.md).
 
 ## Security expectations
