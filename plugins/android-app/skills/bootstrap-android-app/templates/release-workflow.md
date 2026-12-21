@@ -1,6 +1,6 @@
 # Android release workflow
 
-Write this to `.github/workflows/release.yml`. Replace the placeholders and the keystore placeholder line (see SKILL.md).
+Write this to `.github/workflows/release.yml`. It is the release workflow from `setup-release-please` (single package, draft releases) with the `publish` job added. If that skill already wrote the file, keep its `release-please` job and append only the `publish` job. Replace the placeholders and the keystore placeholder line (see SKILL.md).
 
 ````yaml
 name: Release
