@@ -14,6 +14,13 @@
       "description": "GitHub flow skill: branch, commit, open a pull request, wait for CI and fix failures, merge, and clean up.",
       "category": "development",
       "tags": ["git", "github", "github-flow", "pull-request", "ci", "sdlc"]
+    },
+    {
+      "name": "repo-security",
+      "source": "./plugins/repo-security",
+      "description": "Audit a GitHub repository's security configuration and contents, then apply a hardening plan: branch and tag rules, Actions policy, secret scanning, SECURITY.md, Dependabot, and supply-chain lint.",
+      "category": "security",
+      "tags": ["security", "branch-protection", "github-actions", "supply-chain", "dependabot", "open-source", "sdlc"]
     }
   ]
 }

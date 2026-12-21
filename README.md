@@ -24,6 +24,8 @@ Then ask for a change the way you normally would, e.g. *"start work on fixing th
 | Plugin | Skill | SDLC phase | What it does |
 |---|---|---|---|
 | [`git-workflow`](plugins/git-workflow/) | [`github-flow`](plugins/git-workflow/skills/github-flow/SKILL.md) | Implement, review, release | Runs GitHub flow end to end: branch from the latest default branch, commit, verify, open a pull request, watch CI (fixing failures, up to 3 attempts), merge, clean up, and report any deploy. |
+| [`repo-security`](plugins/repo-security/) | [`audit-repo-security`](plugins/repo-security/skills/audit-repo-security/SKILL.md) | Set up, release | Read-only review of a repository's GitHub configuration and contents (branch protection, Actions, secrets, workflows, dependencies, policy files). Returns a ranked hardening plan. |
+| [`repo-security`](plugins/repo-security/) | [`harden-repo`](plugins/repo-security/skills/harden-repo/SKILL.md) | Set up, release | Applies the plan: policy and workflow fixes through a pull request, repository rulesets and security settings through the API after you approve each group. |
 
 Each plugin's README lists its skills, the settings a repository can override, and an example `CLAUDE.md` snippet.
 

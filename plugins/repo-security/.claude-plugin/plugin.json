@@ -1,0 +1,26 @@
+{
+  "name": "repo-security",
+  "description": "Repository security skills: audit a GitHub repository's configuration and contents, then apply a hardening plan (branch and tag rules, Actions policy, secret scanning, SECURITY.md, Dependabot, supply-chain lint).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Isaac Broyles",
+    "url": "https://github.com/isaacbroyles"
+  },
+  "homepage": "https://github.com/isaacbroyles/ai-sdlc/tree/main/plugins/repo-security",
+  "repository": "https://github.com/isaacbroyles/ai-sdlc",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "repository-security",
+    "branch-protection",
+    "github-actions",
+    "supply-chain",
+    "dependabot",
+    "secret-scanning",
+    "open-source",
+    "ai-sdlc",
+    "claude-code",
+    "claude-skills",
+    "agent-skills"
+  ]
+}
