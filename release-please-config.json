@@ -33,6 +33,11 @@
           "type": "json",
           "path": "plugins/release-automation/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugins/repo-security/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }
