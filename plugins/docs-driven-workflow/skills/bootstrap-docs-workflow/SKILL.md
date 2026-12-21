@@ -21,6 +21,7 @@ Stands up the same working agreements in a new repository: design, requirements,
    - [AGENTS.md](templates/agents-md.md), plus a `CLAUDE.md` containing `@AGENTS.md`
    - [docs/tasks.md](templates/tasks-md.md), [docs/ux.md](templates/ux-md.md), [docs/decisions/README.md](templates/decisions-readme.md)
    - [.github/pull_request_template.md](templates/pr-template.md)
+   - [.claude/settings.json](templates/claude-settings.md): enables the workflow plugin and turns off Claude Code's attribution trailers and session links. Merge into an existing file; never overwrite it.
    - [tools/check-docs.sh](templates/check-docs-sh.md), made executable
    - [.claude/agents/docs-consistency.md](templates/docs-consistency-agent.md) and [.claude/commands/docs-check.md](templates/docs-check-command.md)
    - the [CI step](templates/ci-step.md) in the pull request workflow
@@ -33,4 +34,5 @@ Stands up the same working agreements in a new repository: design, requirements,
 
 - Keep generated docs short. Placeholders left in the repository are a defect: list any you could not fill.
 - Do not add dependencies or CI services beyond the one step above.
+- Ask before changing an existing `attribution` setting. A repository that wants the trailers keeps them, and its `AGENTS.md` should not claim otherwise.
 - Offer, do not assume, the related skills: `task-pr` for each task, `device-spike` for hardware questions, `docs-consistency-check` before each pull request.

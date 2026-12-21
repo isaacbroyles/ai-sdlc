@@ -23,7 +23,8 @@ Adds the build, CI and release setup used by a small Kotlin and Jetpack Compose 
 2. Release workflow: the template leaves one step as a placeholder. Write a step named "Restore signing key" before the signed build. It must fail with a clear message if the keystore secret is empty, decode the base64 keystore secret to a file under the runner's temporary directory, and export that path as the `{{APP_ENV}}_KEYSTORE_FILE` environment variable. Writing it by hand keeps the decode step reviewable; this repository's lint forbids base64 decoding in committed skill content.
 3. Make release signing read the keystore file, its password, the alias and the key password from environment variables, and fall back to the debug key when they are unset so local and CI debug builds still work.
 4. Write `docs/releasing.md`: Conventional Commits drive the changelog; how betas are cut with a `Release-As:` commit footer; the one-time setup below; what to do when a release stays a draft.
-5. Run the repository's checks and `tools/check-docs.sh`, then open one pull request.
+5. Add `"android-app@ai-sdlc": true` to `enabledPlugins` in `.claude/settings.json` (written by `bootstrap-docs-workflow`), keeping its other keys.
+6. Run the repository's checks and `tools/check-docs.sh`, then open one pull request.
 
 ## One-time setup for the person (never do this for them)
 
