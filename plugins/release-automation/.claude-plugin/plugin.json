@@ -1,7 +1,7 @@
 {
   "name": "release-automation",
   "description": "Set up release-please so Conventional Commits drive version bumps, changelogs, tags and GitHub Releases, for a single package or a monorepo.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Isaac Broyles",
     "url": "https://github.com/isaacbroyles"
@@ -9,5 +9,15 @@
   "homepage": "https://github.com/isaacbroyles/ai-sdlc/tree/main/plugins/release-automation",
   "repository": "https://github.com/isaacbroyles/ai-sdlc",
   "license": "MIT",
-  "keywords": ["release", "release-please", "changelog", "versioning", "conventional-commits", "ci", "ai-sdlc", "claude-code", "agent-skills"]
+  "keywords": [
+    "release",
+    "release-please",
+    "changelog",
+    "versioning",
+    "conventional-commits",
+    "ci",
+    "ai-sdlc",
+    "claude-code",
+    "agent-skills"
+  ]
 }
