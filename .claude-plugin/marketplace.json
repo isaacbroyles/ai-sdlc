@@ -36,9 +36,22 @@
       ]
     },
     {
+      "name": "release-automation",
+      "source": "./plugins/release-automation",
+      "description": "Set up release-please so Conventional Commits drive version bumps, changelogs, tags and GitHub Releases, for one package or a monorepo.",
+      "category": "development",
+      "tags": [
+        "release",
+        "release-please",
+        "changelog",
+        "versioning",
+        "ci"
+      ]
+    },
+    {
       "name": "android-app",
       "source": "./plugins/android-app",
-      "description": "Bootstrap a sideloaded Android app: CI, release-please versioning and signed-APK releases. Pulls in docs-driven-workflow.",
+      "description": "Bootstrap a sideloaded Android app: CI and a signed-APK release workflow on top of release-please. Pulls in docs-driven-workflow and release-automation.",
       "category": "development",
       "tags": [
         "android",
@@ -48,7 +61,8 @@
         "ci"
       ],
       "dependencies": [
-        "docs-driven-workflow"
+        "docs-driven-workflow",
+        "release-automation"
       ]
     }
   ]

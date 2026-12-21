@@ -1,12 +1,12 @@
 ---
 name: bootstrap-android-app
-description: Use after bootstrap-docs-workflow when the new repository is a sideloaded Android app, to add the CI workflow, release-please versioning and a signed-APK release workflow for GitHub Releases and Obtainium.
+description: Use after bootstrap-docs-workflow when the new repository is a sideloaded Android app, to add the CI workflow and a signed-APK release workflow on top of release-please versioning for GitHub Releases and Obtainium.
 argument-hint: "[app slug]"
 ---
 
 # Bootstrap an Android app's CI and release
 
-Adds the build, CI and release setup used by a small Kotlin and Jetpack Compose app distributed as a signed APK through GitHub Releases (for example installed and updated with Obtainium). Run `bootstrap-docs-workflow` first so the docs check exists.
+Adds the build, CI and release setup used by a small Kotlin and Jetpack Compose app distributed as a signed APK through GitHub Releases (for example installed and updated with Obtainium). Run `bootstrap-docs-workflow` first so the docs check exists. Versioning is set up by `setup-release-please` from the `release-automation` plugin, which this plugin depends on.
 
 ## Before writing anything
 
@@ -18,8 +18,8 @@ Adds the build, CI and release setup used by a small Kotlin and Jetpack Compose 
 
 1. Write the templates, filling every double-brace placeholder:
    - [CI workflow](templates/ci-workflow.md): docs check, ktlint, Android lint, unit tests, debug build.
-   - [release-please config](templates/release-please-config.md) and [manifest](templates/release-please-manifest.md), plus `version.txt`.
-   - [Release workflow](templates/release-workflow.md).
+   - Run `setup-release-please` as a single package with draft releases and `0.0.1-beta.1` as the starting version, and create `version.txt` with that version. It writes the release-please config, manifest and the `release-please` job.
+   - [Release workflow](templates/release-workflow.md): add its `publish` job to the workflow `setup-release-please` wrote.
 2. Release workflow: the template leaves one step as a placeholder. Write a step named "Restore signing key" before the signed build. It must fail with a clear message if the keystore secret is empty, decode the base64 keystore secret to a file under the runner's temporary directory, and export that path as the `{{APP_ENV}}_KEYSTORE_FILE` environment variable. Writing it by hand keeps the decode step reviewable; this repository's lint forbids base64 decoding in committed skill content.
 3. Make release signing read the keystore file, its password, the alias and the key password from environment variables, and fall back to the debug key when they are unset so local and CI debug builds still work.
 4. Write `docs/releasing.md`: Conventional Commits drive the changelog; how betas are cut with a `Release-As:` commit footer; the one-time setup below; what to do when a release stays a draft.
@@ -27,7 +27,7 @@ Adds the build, CI and release setup used by a small Kotlin and Jetpack Compose 
 
 ## One-time setup for the person (never do this for them)
 
-- Settings, Actions, General, Workflow permissions: allow GitHub Actions to create and approve pull requests, so release-please can open its PR.
+- Settings, Actions, General, Workflow permissions: allow GitHub Actions to create and approve pull requests, so release-please can open its PR (listed by `setup-release-please` too).
 - Create the release key on their own machine. It signs every release for the app's life; if it is lost, installs cannot update. Back it up offline. Never commit it.
 - Add three repository secrets: the base64-encoded keystore, the keystore password and the key password.
 - Tell them the signing certificate fingerprint is printed in each release run's summary, for pinning in Obtainium.

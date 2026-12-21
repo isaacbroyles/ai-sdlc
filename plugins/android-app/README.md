@@ -4,7 +4,7 @@ Bootstraps the build, CI and release setup for a small Kotlin and Jetpack Compos
 
 | Skill | What it does |
 |---|---|
-| [`bootstrap-android-app`](skills/bootstrap-android-app/SKILL.md) | Writes the CI workflow, release-please config and a signed-APK release workflow from [templates](skills/bootstrap-android-app/templates/), and lists the one-time setup only the owner can do (Actions setting, signing key, three secrets). |
+| [`bootstrap-android-app`](skills/bootstrap-android-app/SKILL.md) | Writes the CI workflow and a signed-APK publish job (versioning comes from [`release-automation`](../release-automation/)) from [templates](skills/bootstrap-android-app/templates/), and lists the one-time setup only the owner can do (Actions setting, signing key, three secrets). |
 
 ## Install
 
@@ -13,7 +13,7 @@ Bootstraps the build, CI and release setup for a small Kotlin and Jetpack Compos
 /plugin install android-app@ai-sdlc
 ```
 
-This also installs [`docs-driven-workflow`](../docs-driven-workflow/), because the Android skill runs after its `bootstrap-docs-workflow` skill and reuses its docs check. `docs-driven-workflow` does not depend on this plugin, so a non-Android project can install it alone.
+This also installs [`release-automation`](../release-automation/), which sets up release-please versioning, and [`docs-driven-workflow`](../docs-driven-workflow/), because the Android skill runs after its `bootstrap-docs-workflow` skill and reuses its docs check. `docs-driven-workflow` does not depend on this plugin, so a non-Android project can install it alone.
 
 ## Settings a repository can override
 

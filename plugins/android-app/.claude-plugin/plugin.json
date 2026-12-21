@@ -1,7 +1,7 @@
 {
   "name": "android-app",
-  "description": "Bootstrap a sideloaded Android app: CI, release-please versioning and a signed-APK release workflow. Installs docs-driven-workflow with it.",
-  "version": "0.1.0",
+  "description": "Bootstrap a sideloaded Android app: CI and a signed-APK release workflow on top of release-please. Installs docs-driven-workflow and release-automation with it.",
+  "version": "0.2.0",
   "author": {
     "name": "Isaac Broyles",
     "url": "https://github.com/isaacbroyles"
@@ -9,6 +9,18 @@
   "homepage": "https://github.com/isaacbroyles/ai-sdlc/tree/main/plugins/android-app",
   "repository": "https://github.com/isaacbroyles/ai-sdlc",
   "license": "MIT",
-  "keywords": ["android", "kotlin", "release", "obtainium", "ci", "ai-sdlc", "claude-code", "agent-skills"],
-  "dependencies": ["docs-driven-workflow"]
+  "keywords": [
+    "android",
+    "kotlin",
+    "release",
+    "obtainium",
+    "ci",
+    "ai-sdlc",
+    "claude-code",
+    "agent-skills"
+  ],
+  "dependencies": [
+    "docs-driven-workflow",
+    "release-automation"
+  ]
 }
