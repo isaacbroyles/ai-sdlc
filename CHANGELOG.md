@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/isaacbroyles/ai-sdlc/compare/v0.4.0...v0.5.0) (2026-12-21)
+
+
+### Features
+
+* **docs-driven-workflow:** bootstrap a shared .claude/settings.json with attribution off ([#15](https://github.com/isaacbroyles/ai-sdlc/issues/15)) ([fedaf54](https://github.com/isaacbroyles/ai-sdlc/commit/fedaf54eda1c691c8454e2f698e3667ba2f704ba))
+
 ## [0.4.0](https://github.com/isaacbroyles/ai-sdlc/compare/v0.3.0...v0.4.0) (2026-12-21)
 
 

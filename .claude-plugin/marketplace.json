@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "AI SDLC skills for Claude Code: five plugins for an AI-driven software development lifecycle, covering GitHub flow from branch to merge, docs-driven planning with specs, tasks and decision records, release-please automation, Android app CI and releases, and repository security audits and hardening.",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {

@@ -1,7 +1,7 @@
 {
   "name": "release-automation",
   "description": "Set up release-please so Conventional Commits drive version bumps, changelogs, tags and GitHub Releases, for a single package or a monorepo.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "author": {
     "name": "Isaac Broyles",
     "url": "https://github.com/isaacbroyles"
