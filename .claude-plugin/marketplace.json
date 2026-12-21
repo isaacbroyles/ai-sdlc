@@ -34,6 +34,22 @@
         "documentation",
         "consistency"
       ]
+    },
+    {
+      "name": "android-app",
+      "source": "./plugins/android-app",
+      "description": "Bootstrap a sideloaded Android app: CI, release-please versioning and signed-APK releases. Pulls in docs-driven-workflow.",
+      "category": "development",
+      "tags": [
+        "android",
+        "kotlin",
+        "release",
+        "obtainium",
+        "ci"
+      ],
+      "dependencies": [
+        "docs-driven-workflow"
+      ]
     }
   ]
 }
