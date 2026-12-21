@@ -24,6 +24,7 @@ Then ask for a change the way you normally would, e.g. *"start work on fixing th
 | Plugin | Skill | SDLC phase | What it does |
 |---|---|---|---|
 | [`git-workflow`](plugins/git-workflow/) | [`github-flow`](plugins/git-workflow/skills/github-flow/SKILL.md) | Implement, review, release | Runs GitHub flow end to end: branch from the latest default branch, commit, verify, open a pull request, watch CI (fixing failures, up to 3 attempts), merge, clean up, and report any deploy. |
+| [`docs-driven-workflow`](plugins/docs-driven-workflow/) | [`spec-to-tasks`](plugins/docs-driven-workflow/skills/spec-to-tasks/SKILL.md), [`task-pr`](plugins/docs-driven-workflow/skills/task-pr/SKILL.md), [`decision-record`](plugins/docs-driven-workflow/skills/decision-record/SKILL.md), [`device-spike`](plugins/docs-driven-workflow/skills/device-spike/SKILL.md), [`docs-consistency-check`](plugins/docs-driven-workflow/skills/docs-consistency-check/SKILL.md) | Plan, implement, review | Five skills for repos where design, tasks, decisions and code live together: split a spec into one-PR tasks, implement a task, record decisions, run hardware spikes, and check docs for contradictions. |
 
 Each plugin's README lists its skills, the settings a repository can override, and an example `CLAUDE.md` snippet.
 

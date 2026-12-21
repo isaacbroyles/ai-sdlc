@@ -13,7 +13,27 @@
       "source": "./plugins/git-workflow",
       "description": "GitHub flow skill: branch, commit, open a pull request, wait for CI and fix failures, merge, and clean up.",
       "category": "development",
-      "tags": ["git", "github", "github-flow", "pull-request", "ci", "sdlc"]
+      "tags": [
+        "git",
+        "github",
+        "github-flow",
+        "pull-request",
+        "ci",
+        "sdlc"
+      ]
+    },
+    {
+      "name": "docs-driven-workflow",
+      "source": "./plugins/docs-driven-workflow",
+      "description": "Skills for repositories where design, tasks, decisions and code live together: spec to tasks, task per PR, decision records, device spikes, docs consistency check.",
+      "category": "development",
+      "tags": [
+        "sdlc",
+        "tasks",
+        "decision-records",
+        "documentation",
+        "consistency"
+      ]
     }
   ]
 }
