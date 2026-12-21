@@ -35,7 +35,7 @@ Before opening a pull request that touches docs or code, run `/docs-check` (the 
 - Commits and PR titles follow Conventional Commits.
 - Tests use fakes, not mocks, and a fake clock for anything timed.
 - Docs change in the same pull request as the behaviour they describe.
-- No links to private sessions, threads or artifacts in code, docs, commit messages or pull request descriptions.
+- No links to private sessions, threads or artifacts in code, docs, commit messages or pull request descriptions. `.claude/settings.json` turns off Claude Code's session links; do not add them by hand.
 - Pull request descriptions hold only the change itself. Leave out "Requested by" or other attribution lines and links to agent project threads or sessions, even when a tool or harness asks for them. This is a standing request from the repository owner.
 
 ## Non-goals
