@@ -2,7 +2,12 @@
 
 Open-source [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) skills for running an **AI-driven software development lifecycle (AI SDLC)**. They ship as a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugin-marketplaces), so any repository can install them with two commands instead of copying prompts around.
 
-The first plugin, [`git-workflow`](plugins/git-workflow/), includes a **GitHub flow skill**. It takes a change from a fresh branch to a merged pull request: commit, verify locally, open the PR, wait for CI and fix failures, merge, and clean up.
+The marketplace has four plugins, each covering part of the lifecycle:
+
+- [`git-workflow`](plugins/git-workflow/): a **GitHub flow skill** that takes a change from a fresh branch to a merged pull request.
+- [`docs-driven-workflow`](plugins/docs-driven-workflow/): skills for repositories where specs, tasks, decision records and code live together, plus a skill that scaffolds the whole setup.
+- [`release-automation`](plugins/release-automation/): sets up release-please so Conventional Commits drive versions, changelogs and GitHub Releases.
+- [`android-app`](plugins/android-app/): CI and a signed-APK release workflow for sideloaded Android apps.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin marketplace](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-D97757)](https://docs.claude.com/en/docs/claude-code/plugin-marketplaces)
@@ -17,14 +22,18 @@ In Claude Code:
 /plugin install git-workflow@ai-sdlc
 ```
 
-Then ask for a change the way you normally would, e.g. *"start work on fixing the login redirect"*, *"open a PR for this"*, or *"ship it"*. The skill loads on its own and runs the flow.
+Install any other plugin the same way, for example `/plugin install release-automation@ai-sdlc`. Installing `android-app` also installs `docs-driven-workflow` and `release-automation`.
+
+Then ask for what you want the way you normally would, e.g. *"start work on fixing the login redirect"*, *"open a PR for this"*, or *"set up release-please for this repo"*. The matching skill loads on its own.
+
+To pick up new releases later, run `/plugin marketplace update ai-sdlc`.
 
 ## Plugins and skills
 
 | Plugin | Skill | SDLC phase | What it does |
 |---|---|---|---|
 | [`git-workflow`](plugins/git-workflow/) | [`github-flow`](plugins/git-workflow/skills/github-flow/SKILL.md) | Implement, review, release | Runs GitHub flow end to end: branch from the latest default branch, commit, verify, open a pull request, watch CI (fixing failures, up to 3 attempts), merge, clean up, and report any deploy. |
-| [`docs-driven-workflow`](plugins/docs-driven-workflow/) | [`spec-to-tasks`](plugins/docs-driven-workflow/skills/spec-to-tasks/SKILL.md), [`task-pr`](plugins/docs-driven-workflow/skills/task-pr/SKILL.md), [`decision-record`](plugins/docs-driven-workflow/skills/decision-record/SKILL.md), [`device-spike`](plugins/docs-driven-workflow/skills/device-spike/SKILL.md), [`docs-consistency-check`](plugins/docs-driven-workflow/skills/docs-consistency-check/SKILL.md) | Plan, implement, review | Five skills for repos where design, tasks, decisions and code live together: split a spec into one-PR tasks, implement a task, record decisions, run hardware spikes, and check docs for contradictions. |
+| [`docs-driven-workflow`](plugins/docs-driven-workflow/) | [`spec-to-tasks`](plugins/docs-driven-workflow/skills/spec-to-tasks/SKILL.md), [`task-pr`](plugins/docs-driven-workflow/skills/task-pr/SKILL.md), [`decision-record`](plugins/docs-driven-workflow/skills/decision-record/SKILL.md), [`device-spike`](plugins/docs-driven-workflow/skills/device-spike/SKILL.md), [`docs-consistency-check`](plugins/docs-driven-workflow/skills/docs-consistency-check/SKILL.md), [`bootstrap-docs-workflow`](plugins/docs-driven-workflow/skills/bootstrap-docs-workflow/SKILL.md) | Plan, implement, review | Six skills for repos where design, tasks, decisions and code live together: split a spec into one-PR tasks, implement a task, record decisions, run hardware spikes, check docs for contradictions, and scaffold the whole workflow in a new or existing repo. |
 | [`release-automation`](plugins/release-automation/) | [`setup-release-please`](plugins/release-automation/skills/setup-release-please/SKILL.md) | Release | Sets up release-please so Conventional Commits drive version bumps, changelogs, tags and GitHub Releases, for one package or a monorepo. |
 | [`android-app`](plugins/android-app/) | [`bootstrap-android-app`](plugins/android-app/skills/bootstrap-android-app/SKILL.md) | Implement, release | Adds Android CI and a signed-APK release workflow for GitHub Releases and Obtainium. Installs `docs-driven-workflow` and `release-automation` with it. |
 
@@ -35,6 +44,10 @@ Each plugin's README lists its skills, the settings a repository can override, a
 - **Your repository's conventions win.** Each skill reads the consuming repository's own instructions (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, PR templates, CI workflows, `git log`) and follows them over its defaults: branch names, commit format, task IDs, local checks, merge method.
 - **Safe by default.** Anything irreversible or outward-facing, such as merging, defaults to asking first. The skills never force-push, bypass branch protection, skip hooks, or approve their own pull requests.
 - **Generic and portable.** Nothing in a skill is tied to one project. Settings that differ per repository are documented with a default for each.
+
+## Versions and releases
+
+All plugins share one version. Every release is listed in [`CHANGELOG.md`](CHANGELOG.md) and on the [GitHub Releases page](https://github.com/isaacbroyles/ai-sdlc/releases). Releases are cut automatically with release-please, set up with this repository's own `release-automation` plugin; [`docs/releasing.md`](docs/releasing.md) describes the process.
 
 ## FAQ
 
