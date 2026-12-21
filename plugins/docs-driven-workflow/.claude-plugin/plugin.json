@@ -1,0 +1,13 @@
+{
+  "name": "docs-driven-workflow",
+  "description": "Skills and templates for repositories where design, requirements, tasks, decisions and code live together: spec to tasks, one task per pull request, decision records, device spikes, a docs consistency check, and a bootstrap skill that scaffolds all of it.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Isaac Broyles",
+    "url": "https://github.com/isaacbroyles"
+  },
+  "homepage": "https://github.com/isaacbroyles/ai-sdlc/tree/main/plugins/docs-driven-workflow",
+  "repository": "https://github.com/isaacbroyles/ai-sdlc",
+  "license": "MIT",
+  "keywords": ["sdlc", "tasks", "decision-records", "documentation", "consistency", "ai-sdlc", "claude-code", "agent-skills"]
+}
