@@ -1,7 +1,7 @@
 {
   "name": "docs-driven-workflow",
   "description": "Skills and templates for repositories where design, requirements, tasks, decisions and code live together: spec to tasks, one task per pull request, decision records, device spikes, a docs consistency check, and a bootstrap skill that scaffolds all of it.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Isaac Broyles",
     "url": "https://github.com/isaacbroyles"

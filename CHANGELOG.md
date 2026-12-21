@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/isaacbroyles/ai-sdlc/compare/v0.3.0...v0.4.0) (2026-12-21)
+
+
+### Features
+
+* add repo-security plugin with audit and harden skills ([#13](https://github.com/isaacbroyles/ai-sdlc/issues/13)) ([99dd851](https://github.com/isaacbroyles/ai-sdlc/commit/99dd8514a2c4e1d80c3c27d69fc135ec6988376b))
+
 ## [0.3.0](https://github.com/isaacbroyles/ai-sdlc/compare/v0.2.0...v0.3.0) (2026-12-21)
 
 
