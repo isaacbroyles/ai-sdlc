@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "AI SDLC skills for Claude Code: agent skills for an AI-driven software development lifecycle, starting with a GitHub flow skill for branches, pull requests, CI, and merges.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
