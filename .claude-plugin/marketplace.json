@@ -5,7 +5,7 @@
     "url": "https://github.com/isaacbroyles"
   },
   "metadata": {
-    "description": "AI SDLC skills for Claude Code: four plugins for an AI-driven software development lifecycle, covering GitHub flow from branch to merge, docs-driven planning with specs, tasks and decision records, release-please automation, and Android app CI and releases.",
+    "description": "AI SDLC skills for Claude Code: five plugins for an AI-driven software development lifecycle, covering GitHub flow from branch to merge, docs-driven planning with specs, tasks and decision records, release-please automation, Android app CI and releases, and repository security audits and hardening.",
     "version": "0.3.0"
   },
   "plugins": [
@@ -64,6 +64,21 @@
       "dependencies": [
         "docs-driven-workflow",
         "release-automation"
+      ]
+    },
+    {
+      "name": "repo-security",
+      "source": "./plugins/repo-security",
+      "description": "Audit a GitHub repository's security configuration and contents, then apply a hardening plan: branch and tag rules, Actions policy, secret scanning, SECURITY.md, Dependabot, and supply-chain lint.",
+      "category": "security",
+      "tags": [
+        "security",
+        "branch-protection",
+        "github-actions",
+        "supply-chain",
+        "dependabot",
+        "open-source",
+        "sdlc"
       ]
     }
   ]

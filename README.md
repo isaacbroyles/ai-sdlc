@@ -2,12 +2,13 @@
 
 Open-source [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) skills for running an **AI-driven software development lifecycle (AI SDLC)**. They ship as a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugin-marketplaces), so any repository can install them with two commands instead of copying prompts around.
 
-The marketplace has four plugins, each covering part of the lifecycle:
+The marketplace has five plugins, each covering part of the lifecycle:
 
 - [`git-workflow`](plugins/git-workflow/): a **GitHub flow skill** that takes a change from a fresh branch to a merged pull request.
 - [`docs-driven-workflow`](plugins/docs-driven-workflow/): skills for repositories where specs, tasks, decision records and code live together, plus a skill that scaffolds the whole setup.
 - [`release-automation`](plugins/release-automation/): sets up release-please so Conventional Commits drive versions, changelogs and GitHub Releases.
 - [`android-app`](plugins/android-app/): CI and a signed-APK release workflow for sideloaded Android apps.
+- [`repo-security`](plugins/repo-security/): audits a repository's security configuration and applies a hardening plan.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin marketplace](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-D97757)](https://docs.claude.com/en/docs/claude-code/plugin-marketplaces)
@@ -36,6 +37,7 @@ To pick up new releases later, run `/plugin marketplace update ai-sdlc`.
 | [`docs-driven-workflow`](plugins/docs-driven-workflow/) | [`spec-to-tasks`](plugins/docs-driven-workflow/skills/spec-to-tasks/SKILL.md), [`task-pr`](plugins/docs-driven-workflow/skills/task-pr/SKILL.md), [`decision-record`](plugins/docs-driven-workflow/skills/decision-record/SKILL.md), [`device-spike`](plugins/docs-driven-workflow/skills/device-spike/SKILL.md), [`docs-consistency-check`](plugins/docs-driven-workflow/skills/docs-consistency-check/SKILL.md), [`bootstrap-docs-workflow`](plugins/docs-driven-workflow/skills/bootstrap-docs-workflow/SKILL.md) | Plan, implement, review | Six skills for repos where design, tasks, decisions and code live together: split a spec into one-PR tasks, implement a task, record decisions, run hardware spikes, check docs for contradictions, and scaffold the whole workflow in a new or existing repo. |
 | [`release-automation`](plugins/release-automation/) | [`setup-release-please`](plugins/release-automation/skills/setup-release-please/SKILL.md) | Release | Sets up release-please so Conventional Commits drive version bumps, changelogs, tags and GitHub Releases, for one package or a monorepo. |
 | [`android-app`](plugins/android-app/) | [`bootstrap-android-app`](plugins/android-app/skills/bootstrap-android-app/SKILL.md) | Implement, release | Adds Android CI and a signed-APK release workflow for GitHub Releases and Obtainium. Installs `docs-driven-workflow` and `release-automation` with it. |
+| [`repo-security`](plugins/repo-security/) | [`audit-repo-security`](plugins/repo-security/skills/audit-repo-security/SKILL.md), [`harden-repo`](plugins/repo-security/skills/harden-repo/SKILL.md) | Set up, release | Audits a repository's GitHub configuration and contents (branch protection, Actions, secrets, workflows, dependencies, policy files) into a ranked plan, then applies it: file fixes through a pull request, repository rulesets and security settings through the API after you approve each group. |
 
 Each plugin's README lists its skills, the settings a repository can override, and an example `CLAUDE.md` snippet.
 
