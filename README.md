@@ -29,6 +29,45 @@ Then ask for what you want the way you normally would, e.g. *"start work on fixi
 
 To pick up new releases later, run `/plugin marketplace update ai-sdlc`.
 
+## From idea to shipped app
+
+How the skills fit together when you start a new app: bootstrap the docs once, then build it one small pull request at a time.
+
+```mermaid
+flowchart TD
+    idea(["App idea or design doc"])
+    release(["App release:<br/>merge the release PR"])
+
+    subgraph build["3. Build one task"]
+        direction LR
+        task["<b>task-pr</b><br/>code, tests and docs<br/>(decision-record or<br/>device-spike if needed)"]
+        check["<b>docs-consistency-check</b><br/>do code and docs agree?"]
+        flow["<b>github-flow</b><br/>pull request, CI, merge<br/>when you approve"]
+        task --> check --> flow
+    end
+
+    subgraph plan["2. Plan"]
+        direction LR
+        spec["<b>spec-to-tasks</b><br/>split the design into<br/>one-PR tasks"]
+        tasks["<b>docs/tasks.md</b><br/>the task list"]
+        spec --> tasks
+    end
+
+    subgraph setup["1. Bootstrap once"]
+        direction LR
+        docs["<b>bootstrap-docs-workflow</b><br/>agent instructions, docs,<br/>PR template, docs check"]
+        extras["<b>Optional setup</b><br/>setup-release-please<br/>bootstrap-android-app<br/>audit-repo-security<br/>harden-repo"]
+        docs --> extras
+    end
+
+    idea --> setup
+    setup --> plan
+    plan -->|next task| build
+    build -->|more tasks| plan
+    build -->|ready to ship| release
+    release -->|feedback and new ideas| plan
+```
+
 ## Plugins and skills
 
 | Plugin | Skill | SDLC phase | What it does |
